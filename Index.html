@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Aathikesavan — Business Intelligence Analyst</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;1,9..144,400&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --white: #ffffff;
+    --off: #faf9f6;
+    --ink: #1a1a2e;
+    --ink2: #3d3d5c;
+    --muted: #7b7b9a;
+    --blue: #4361ee;
+    --blue-light: #e8ecfd;
+    --violet: #7c3aed;
+    --violet-light: #ede9fe;
+    --pink: #e91e8c;
+    --pink-light: #fce7f3;
+    --orange: #f97316;
+    --orange-light: #fff3e8;
+    --teal: #0d9488;
+    --teal-light: #e0f2f1;
+    --green: #16a34a;
+    --green-light: #dcfce7;
+    --yellow: #f59e0b;
+    --yellow-light: #fef3c7;
+    --font-display: 'Fraunces', serif;
+    --font-body: 'Plus Jakarta Sans', sans-serif;
+    --radius: 16px;
+    --radius-sm: 8px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--off);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 16px 56px;
+    background: rgba(250,249,246,0.92);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(0,0,0,0.07);
+  }
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--blue), var(--violet));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .nav-links { display: flex; gap: 8px; }
+  .nav-links a {
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    color: var(--muted);
+    padding: 6px 14px;
+    border-radius: 20px;
+    transition: background 0.2s, color 0.2s;
+  }
+  .nav-links a:hover { background: var(--blue-light); color: var(--blue); }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 120px 56px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-blobs {
+    position: absolute; inset: 0; pointer-events: none; z-index: 0;
+  }
+  .blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.35;
+  }
+  .blob1 { width: 500px; height: 500px; background: #c7d2fe; top: -100px; right: -100px; }
+  .blob2 { width: 380px; height: 380px; background: #fbcfe8; bottom: 0; left: -80px; }
+  .blob3 { width: 300px; height: 300px; background: #a5f3fc; top: 40%; right: 25%; }
+
+  .hero-inner {
+    position: relative; z-index: 1;
+    display: grid; grid-template-columns: 1fr auto;
+    align-items: center; gap: 60px;
+    width: 100%;
+  }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--green-light);
+    color: var(--green);
+    font-size: 0.75rem; font-weight: 700;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 6px 16px; border-radius: 20px;
+    margin-bottom: 24px;
+    opacity: 0; animation: fadeUp 0.5s 0.1s forwards;
+  }
+  .hero-badge::before { content: '●'; font-size: 0.6rem; }
+
+  .hero-name {
+    font-family: var(--font-display);
+    font-size: clamp(3.2rem, 6vw, 5.5rem);
+    font-weight: 700;
+    line-height: 1.05;
+    color: var(--ink);
+    margin-bottom: 10px;
+    opacity: 0; animation: fadeUp 0.6s 0.2s forwards;
+  }
+  .hero-name em {
+    font-style: italic;
+    background: linear-gradient(135deg, var(--blue), var(--violet));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-title {
+    font-size: 1.15rem; font-weight: 600;
+    color: var(--violet);
+    margin-bottom: 24px;
+    opacity: 0; animation: fadeUp 0.6s 0.32s forwards;
+  }
+
+  .hero-summary {
+    font-size: 1rem; font-weight: 400;
+    color: var(--ink2);
+    max-width: 560px;
+    line-height: 1.85;
+    margin-bottom: 36px;
+    opacity: 0; animation: fadeUp 0.6s 0.44s forwards;
+  }
+
+  .hero-chips {
+    display: flex; gap: 10px; flex-wrap: wrap;
+    margin-bottom: 40px;
+    opacity: 0; animation: fadeUp 0.6s 0.56s forwards;
+  }
+  .chip {
+    display: flex; align-items: center; gap: 6px;
+    background: var(--white);
+    border: 1.5px solid rgba(0,0,0,0.08);
+    border-radius: 20px;
+    padding: 7px 16px;
+    font-size: 0.82rem; font-weight: 600;
+    color: var(--ink2);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  }
+  .chip .dot { width: 7px; height: 7px; border-radius: 50%; }
+
+  .hero-cta-row {
+    display: flex; gap: 14px;
+    opacity: 0; animation: fadeUp 0.6s 0.68s forwards;
+  }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 13px 28px;
+    background: linear-gradient(135deg, var(--blue), var(--violet));
+    color: white;
+    font-weight: 700; font-size: 0.88rem;
+    border-radius: 50px;
+    text-decoration: none;
+    box-shadow: 0 4px 20px rgba(67,97,238,0.35);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(67,97,238,0.45); }
+  .btn-secondary {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 13px 28px;
+    background: var(--white);
+    color: var(--ink);
+    font-weight: 700; font-size: 0.88rem;
+    border-radius: 50px;
+    text-decoration: none;
+    border: 1.5px solid rgba(0,0,0,0.1);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+    transition: transform 0.2s;
+  }
+  .btn-secondary:hover { transform: translateY(-2px); }
+
+  /* HERO CARD STACK */
+  .hero-card-stack {
+    display: flex; flex-direction: column; gap: 14px;
+    opacity: 0; animation: fadeUp 0.7s 0.5s forwards;
+  }
+  .h-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    min-width: 230px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.07);
+    border: 1px solid rgba(0,0,0,0.05);
+  }
+  .h-card-icon {
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+  }
+  .h-card-num {
+    font-family: var(--font-display);
+    font-size: 1.7rem; font-weight: 700;
+    line-height: 1; margin-bottom: 4px;
+    color: var(--ink);
+  }
+  .h-card-label { font-size: 0.78rem; color: var(--muted); font-weight: 500; }
+
+  /* SECTIONS */
+  section {
+    padding: 100px 56px;
+    position: relative;
+  }
+  .sec-label {
+    font-size: 0.72rem; font-weight: 700;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .sec-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.15;
+    margin-bottom: 60px;
+  }
+
+  /* ABOUT */
+  #about { background: var(--white); }
+  .about-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 60px; align-items: center; }
+  .about-text { font-size: 1.05rem; color: var(--ink2); line-height: 1.85; }
+  .about-text p + p { margin-top: 16px; }
+  .about-text strong { color: var(--ink); font-weight: 700; }
+  .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .stat-card {
+    background: var(--off);
+    border-radius: var(--radius);
+    padding: 28px 22px;
+    border: 1.5px solid transparent;
+    transition: border-color 0.3s, transform 0.3s;
+    position: relative; overflow: hidden;
+  }
+  .stat-card:hover { transform: translateY(-4px); }
+  .stat-card.blue { border-color: #bfdbfe; }
+  .stat-card.violet { border-color: #ddd6fe; }
+  .stat-card.pink { border-color: #fbcfe8; }
+  .stat-card.teal { border-color: #99f6e4; }
+  .stat-num {
+    font-family: var(--font-display);
+    font-size: 2rem; font-weight: 700; line-height: 1;
+    margin-bottom: 6px;
+  }
+  .stat-card.blue .stat-num { color: var(--blue); }
+  .stat-card.violet .stat-num { color: var(--violet); }
+  .stat-card.pink .stat-num { color: var(--pink); }
+  .stat-card.teal .stat-num { color: var(--teal); }
+  .stat-lbl { font-size: 0.8rem; color: var(--muted); font-weight: 500; }
+
+  /* EXPERIENCE */
+  #experience { background: var(--off); }
+  .exp-cards { display: flex; flex-direction: column; gap: 28px; }
+  .exp-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 36px 40px;
+    border: 1.5px solid rgba(0,0,0,0.05);
+    box-shadow: 0 2px 16px rgba(0,0,0,0.04);
+    opacity: 0; transform: translateY(20px);
+    transition: opacity 0.5s, transform 0.5s, box-shadow 0.3s;
+  }
+  .exp-card.visible { opacity: 1; transform: none; }
+  .exp-card:hover { box-shadow: 0 8px 40px rgba(0,0,0,0.1); }
+  .exp-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 12px; margin-bottom: 6px; }
+  .exp-company { font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; color: var(--ink); }
+  .exp-badge {
+    font-size: 0.75rem; font-weight: 700;
+    padding: 5px 14px; border-radius: 20px;
+    letter-spacing: 0.03em;
+  }
+  .badge-blue { background: var(--blue-light); color: var(--blue); }
+  .badge-violet { background: var(--violet-light); color: var(--violet); }
+  .exp-role { font-size: 0.9rem; font-weight: 600; color: var(--violet); margin-bottom: 20px; }
+  .exp-bullets { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+  .exp-bullets li {
+    font-size: 0.9rem; color: var(--ink2); padding-left: 18px; position: relative; line-height: 1.7;
+  }
+  .exp-bullets li::before {
+    content: '';
+    position: absolute; left: 0; top: 10px;
+    width: 6px; height: 6px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--blue), var(--violet));
+  }
+
+  /* SKILLS */
+  #skills { background: var(--white); }
+  .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .skill-card {
+    border-radius: var(--radius);
+    padding: 28px 24px;
+    transition: transform 0.3s;
+  }
+  .skill-card:hover { transform: translateY(-4px); }
+  .skill-card.c1 { background: var(--blue-light); }
+  .skill-card.c2 { background: var(--violet-light); }
+  .skill-card.c3 { background: var(--pink-light); }
+  .skill-card.c4 { background: var(--teal-light); }
+  .skill-card.c5 { background: var(--orange-light); }
+  .skill-card.c6 { background: var(--yellow-light); }
+  .sk-icon { font-size: 1.8rem; margin-bottom: 12px; }
+  .sk-title {
+    font-size: 0.72rem; font-weight: 800;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .skill-card.c1 .sk-title { color: var(--blue); }
+  .skill-card.c2 .sk-title { color: var(--violet); }
+  .skill-card.c3 .sk-title { color: var(--pink); }
+  .skill-card.c4 .sk-title { color: var(--teal); }
+  .skill-card.c5 .sk-title { color: var(--orange); }
+  .skill-card.c6 .sk-title { color: var(--yellow); }
+  .sk-tags { display: flex; flex-wrap: wrap; gap: 7px; }
+  .sk-tag {
+    background: rgba(255,255,255,0.7);
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-size: 0.78rem; font-weight: 600;
+    color: var(--ink);
+  }
+
+  /* PROJECTS */
+  #projects { background: var(--off); }
+  .proj-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .proj-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 28px 26px;
+    border: 1.5px solid rgba(0,0,0,0.05);
+    box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+    display: flex; flex-direction: column;
+    opacity: 0; transform: translateY(20px);
+    transition: opacity 0.5s, transform 0.5s, box-shadow 0.3s;
+  }
+  .proj-card.visible { opacity: 1; transform: none; }
+  .proj-card:hover { box-shadow: 0 10px 40px rgba(0,0,0,0.1); transform: translateY(-4px); }
+  .proj-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px; }
+  .proj-emoji { font-size: 2rem; line-height: 1; }
+  .proj-cat {
+    font-size: 0.7rem; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 4px 10px; border-radius: 20px;
+  }
+  .cat-blue { background: var(--blue-light); color: var(--blue); }
+  .cat-orange { background: var(--orange-light); color: var(--orange); }
+  .cat-teal { background: var(--teal-light); color: var(--teal); }
+  .proj-name {
+    font-family: var(--font-display);
+    font-size: 1rem; font-weight: 700;
+    color: var(--ink); margin-bottom: 10px; line-height: 1.3;
+  }
+  .proj-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.7; margin-bottom: 20px; flex: 1; }
+  .proj-tools { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
+  .proj-tool {
+    font-size: 0.72rem; font-weight: 600;
+    padding: 4px 10px; border-radius: 6px;
+    background: var(--off);
+    color: var(--ink2);
+    border: 1px solid rgba(0,0,0,0.07);
+  }
+
+  /* ACHIEVEMENTS */
+  #achievements { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+  #achievements .sec-label { color: rgba(255,255,255,0.7); }
+  #achievements .sec-title { color: var(--white); }
+  .ach-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .ach-card {
+    background: rgba(255,255,255,0.12);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: var(--radius);
+    padding: 36px 28px;
+    text-align: center;
+    transition: transform 0.3s, background 0.3s;
+  }
+  .ach-card:hover { transform: translateY(-6px); background: rgba(255,255,255,0.2); }
+  .ach-icon { font-size: 2.8rem; margin-bottom: 16px; }
+  .ach-title { font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; color: var(--white); margin-bottom: 10px; }
+  .ach-desc { font-size: 0.85rem; color: rgba(255,255,255,0.8); line-height: 1.7; }
+
+  /* DOMAIN */
+  #domain { background: var(--white); }
+  .domain-wrap { display: flex; flex-wrap: wrap; gap: 12px; }
+  .d-pill {
+    display: flex; align-items: center; gap: 8px;
+    background: var(--off);
+    border: 1.5px solid rgba(0,0,0,0.07);
+    border-radius: 50px;
+    padding: 10px 22px;
+    font-size: 0.88rem; font-weight: 600;
+    color: var(--ink2);
+    transition: all 0.2s; cursor: default;
+  }
+  .d-pill:hover { background: var(--blue-light); border-color: var(--blue); color: var(--blue); transform: translateY(-2px); }
+  .d-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+
+  /* EDUCATION */
+  #education { background: var(--off); }
+  .edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  .edu-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 36px 32px;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.04);
+    border: 1.5px solid rgba(0,0,0,0.05);
+    position: relative; overflow: hidden;
+    transition: transform 0.3s;
+  }
+  .edu-card:hover { transform: translateY(-4px); }
+  .edu-stripe {
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 5px;
+  }
+  .stripe-blue { background: linear-gradient(90deg, var(--blue), var(--violet)); }
+  .stripe-pink { background: linear-gradient(90deg, var(--pink), var(--orange)); }
+  .edu-year { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 12px; margin-top: 4px; }
+  .edu-school { font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+  .edu-degree { font-size: 0.9rem; color: var(--ink2); font-weight: 400; }
+  .edu-gpa {
+    display: inline-block; margin-top: 16px;
+    background: var(--yellow-light); color: #92400e;
+    font-size: 0.78rem; font-weight: 800;
+    padding: 5px 14px; border-radius: 20px;
+    letter-spacing: 0.04em;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--ink);
+    padding: 64px 56px;
+    color: rgba(255,255,255,0.6);
+  }
+  .footer-inner { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 40px; }
+  .footer-name { font-family: var(--font-display); font-size: 2rem; font-weight: 700; color: var(--white); margin-bottom: 6px; }
+  .footer-sub { font-size: 0.88rem; }
+  .footer-links { display: flex; flex-direction: column; gap: 12px; align-items: flex-end; }
+  .footer-link {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 0.88rem; font-weight: 600;
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-link:hover { color: var(--white); }
+  .footer-copy { margin-top: 48px; font-size: 0.78rem; opacity: 0.4; }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(22px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 14px 20px; }
+    .nav-links { gap: 4px; }
+    .nav-links a { padding: 5px 10px; font-size: 0.75rem; }
+    section, #hero { padding: 80px 20px; }
+    .hero-inner { grid-template-columns: 1fr; }
+    .hero-card-stack { flex-direction: row; flex-wrap: wrap; }
+    .about-grid, .edu-grid { grid-template-columns: 1fr; }
+    .skills-grid, .proj-grid, .ach-grid { grid-template-columns: 1fr 1fr; }
+    .footer-inner { grid-template-columns: 1fr; }
+    .footer-links { align-items: flex-start; }
+  }
+  @media (max-width: 560px) {
+    .skills-grid, .proj-grid, .ach-grid { grid-template-columns: 1fr; }
+  }
+
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: var(--off); }
+  ::-webkit-scrollbar-thumb { background: #c7d2fe; border-radius: 4px; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">AJ</div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#experience">Experience</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#education">Education</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-blobs">
+    <div class="blob blob1"></div>
+    <div class="blob blob2"></div>
+    <div class="blob blob3"></div>
+  </div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-badge">Open to opportunities</div>
+      <h1 class="hero-name">Aathikesavan<br/><em>J.</em></h1>
+      <div class="hero-title">Business Intelligence Analyst</div>
+      <p class="hero-summary">
+        Turning complex banking &amp; financial data into strategic decisions — through dashboards, pipelines, trend analytics &amp; automation.
+      </p>
+      <div class="hero-chips">
+        <div class="chip"><span class="dot" style="background:var(--blue)"></span> Power BI</div>
+        <div class="chip"><span class="dot" style="background:var(--violet)"></span> SQL</div>
+        <div class="chip"><span class="dot" style="background:var(--pink)"></span> KNIME</div>
+        <div class="chip"><span class="dot" style="background:var(--teal)"></span> ClickHouse</div>
+        <div class="chip"><span class="dot" style="background:var(--orange)"></span> Python</div>
+      </div>
+      <div class="hero-cta-row">
+        <a href="#experience" class="btn-primary">View Experience →</a>
+        <a href="#contact" class="btn-secondary">Get in Touch</a>
+      </div>
+    </div>
+
+    <div class="hero-card-stack">
+      <div class="h-card">
+        <div class="h-card-icon" style="background:var(--blue-light)">📊</div>
+        <div class="h-card-num" style="color:var(--blue)">2+</div>
+        <div class="h-card-label">Years Experience</div>
+      </div>
+      <div class="h-card">
+        <div class="h-card-icon" style="background:var(--yellow-light)">🏆</div>
+        <div class="h-card-num" style="color:var(--yellow)">Best BI</div>
+        <div class="h-card-label">Analyst Award</div>
+      </div>
+      <div class="h-card">
+        <div class="h-card-icon" style="background:var(--green-light)">💰</div>
+        <div class="h-card-num" style="color:var(--green)">₹700Cr+</div>
+        <div class="h-card-label">Monthly Target</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="sec-label" style="color:var(--blue)">Profile</div>
+  <h2 class="sec-title">Who I Am</h2>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>I'm a <strong>Business Intelligence Analyst</strong> working in the <strong>BFSI sector</strong>, with hands-on experience at Jana Small Finance Bank and Cholamandalam Investment &amp; Finance. I specialize in transforming raw transactional data into actionable business insights.</p>
+      <p>My toolkit spans <strong>SQL, Power BI, KNIME, and ClickHouse</strong> — from designing executive dashboards to building enterprise-scale data migration pipelines. I thrive at the intersection of <strong>data engineering and business strategy</strong>.</p>
+      <p>Recognized with the <strong>Best BI Analyst Award</strong> by the Executive Director, I consistently help zonal teams exceed ambitious monthly performance targets.</p>
+    </div>
+    <div class="stat-grid">
+      <div class="stat-card blue">
+        <div class="stat-num">2+</div>
+        <div class="stat-lbl">Years in BFSI Analytics</div>
+      </div>
+      <div class="stat-card violet">
+        <div class="stat-num">IIT</div>
+        <div class="stat-lbl">Data Analytics, IIT Patna</div>
+      </div>
+      <div class="stat-card pink">
+        <div class="stat-num">6+</div>
+        <div class="stat-lbl">Production Projects</div>
+      </div>
+      <div class="stat-card teal">
+        <div class="stat-num">8.4</div>
+        <div class="stat-lbl">B.E. GPA / 10</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="sec-label" style="color:var(--violet)">Career</div>
+  <h2 class="sec-title">Work Experience</h2>
+  <div class="exp-cards">
+
+    <div class="exp-card">
+      <div class="exp-header">
+        <div class="exp-company">Jana Small Finance Bank</div>
+        <span class="exp-badge badge-blue">2025 – Present</span>
+      </div>
+      <div class="exp-role">Business Intelligence Analyst – Zonal Manager · Chennai</div>
+      <ul class="exp-bullets">
+        <li>Designing interactive dashboards and storytelling reports to communicate business performance to stakeholders.</li>
+        <li>Writing and optimizing complex SQL queries to improve data extraction efficiency and reporting performance.</li>
+        <li>Managing data pipelines to streamline collection, transformation, and delivery for reporting and analytics.</li>
+        <li>Leveraging advanced SQL and KNIME analytics workflows to build scalable pipelines and perform deep trend analysis.</li>
+        <li>Automating recurring and ad-hoc reports to ensure timely and accurate data availability.</li>
+        <li>Analysing MOM, YTY, LMSD trends and KPIs to identify business opportunities and performance gaps.</li>
+        <li>Supporting strategic decision-making by transforming raw data into insights that enhanced business growth.</li>
+      </ul>
+    </div>
+
+    <div class="exp-card">
+      <div class="exp-header">
+        <div class="exp-company">Cholamandalam Investment &amp; Finance Co. Ltd.</div>
+        <span class="exp-badge badge-violet">2023 – 2025</span>
+      </div>
+      <div class="exp-role">Data Analyst – Deputy Manager · Chennai</div>
+      <ul class="exp-bullets">
+        <li>Designed and developed interactive Power BI dashboards using SQL to enable data-driven decisions organization-wide.</li>
+        <li>Extracted, transformed, and cleansed data from multiple sources for accurate delivery to functional teams and auditors.</li>
+        <li>Created database views and wrote stored procedures to enhance performance and streamline data access.</li>
+        <li>Managed data migration projects and log management solutions to ensure data integrity and traceability.</li>
+        <li>Spearheaded migration to the ClickHouse-based Enterprise Data Lake System (EDLS) to eliminate performance bottlenecks.</li>
+        <li>Integrated EDLS with Metabase for seamless data visualization and cross-functional accessibility.</li>
+        <li>Developed robust ETL/ELS/EDLS pipelines in collaboration with development teams.</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="sec-label" style="color:var(--pink)">Expertise</div>
+  <h2 class="sec-title">Technical Skills</h2>
+  <div class="skills-grid">
+    <div class="skill-card c1">
+      <div class="sk-icon">💻</div>
+      <div class="sk-title">Programming</div>
+      <div class="sk-tags">
+        <span class="sk-tag">SQL</span><span class="sk-tag">Python</span><span class="sk-tag">R</span><span class="sk-tag">NoSQL</span><span class="sk-tag">HTML</span>
+      </div>
+    </div>
+    <div class="skill-card c2">
+      <div class="sk-icon">📊</div>
+      <div class="sk-title">Visualization</div>
+      <div class="sk-tags">
+        <span class="sk-tag">Power BI</span><span class="sk-tag">Tableau</span><span class="sk-tag">Advanced Excel</span>
+      </div>
+    </div>
+    <div class="skill-card c3">
+      <div class="sk-icon">🗄️</div>
+      <div class="sk-title">Databases</div>
+      <div class="sk-tags">
+        <span class="sk-tag">IBM DB2</span><span class="sk-tag">SSMS</span><span class="sk-tag">ClickHouse</span><span class="sk-tag">MongoDB</span>
+      </div>
+    </div>
+    <div class="skill-card c4">
+      <div class="sk-icon">⚙️</div>
+      <div class="sk-title">ETL & Reporting</div>
+      <div class="sk-tags">
+        <span class="sk-tag">KNIME</span><span class="sk-tag">Metabase</span><span class="sk-tag">SharePoint</span><span class="sk-tag">ETL/ETS</span>
+      </div>
+    </div>
+    <div class="skill-card c5">
+      <div class="sk-icon">🔍</div>
+      <div class="sk-title">Analytics</div>
+      <div class="sk-tags">
+        <span class="sk-tag">Data Mining</span><span class="sk-tag">Predictive Modelling</span><span class="sk-tag">Root Cause Analysis</span><span class="sk-tag">Customer Analytics</span>
+      </div>
+    </div>
+    <div class="skill-card c6">
+      <div class="sk-icon">🏦</div>
+      <div class="sk-title">Business & Domain</div>
+      <div class="sk-tags">
+        <span class="sk-tag">Financial Analysis</span><span class="sk-tag">Credit Analysis</span><span class="sk-tag">Risk Assessment</span><span class="sk-tag">Segmentation</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="sec-label" style="color:var(--teal)">Portfolio</div>
+  <h2 class="sec-title">Key Projects</h2>
+  <div class="proj-grid">
+
+    <div class="proj-card">
+      <div class="proj-top">
+        <div class="proj-emoji">📈</div>
+        <span class="proj-cat cat-blue">Analytics · JSFB</span>
+      </div>
+      <div class="proj-name">Year Trend Analytics (TN) — Loan &amp; CASA</div>
+      <div class="proj-desc">Annual performance tracking covering loan logins, disbursements, collections, gold loans, and NPA reduction. Interactive drill-down by region, zone, and time period.</div>
+      <div class="proj-tools">
+        <span class="proj-tool">SQL</span><span class="proj-tool">KNIME</span><span class="proj-tool">Excel</span><span class="proj-tool">Views</span>
+      </div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-top">
+        <div class="proj-emoji">🎯</div>
+        <span class="proj-cat cat-orange">Analytics · JSFB</span>
+      </div>
+      <div class="proj-name">Lead Generation from CBS Alerts</div>
+      <div class="proj-desc">CPS-driven retention system to identify customers switching to competitors. Operationalised real-time alerts into actionable sales leads, boosting conversion rates.</div>
+      <div class="proj-tools">
+        <span class="proj-tool">SQL</span><span class="proj-tool">KNIME</span><span class="proj-tool">Excel</span><span class="proj-tool">Views</span>
+      </div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-top">
+        <div class="proj-emoji">⚠️</div>
+        <span class="proj-cat cat-teal">Analytics · JSFB</span>
+      </div>
+      <div class="proj-name">NPA Reduction Using Bureau Alerts</div>
+      <div class="proj-desc">Bureau alert-based NPA reduction project with new payment and loan triggers. Coordinated with collections to convert bureau intelligence into successful loan recoveries.</div>
+      <div class="proj-tools">
+        <span class="proj-tool">SQL</span><span class="proj-tool">KNIME</span><span class="proj-tool">Excel</span>
+      </div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-top">
+        <div class="proj-emoji">🔄</div>
+        <span class="proj-cat cat-blue">App Dev · Chola</span>
+      </div>
+      <div class="proj-name">E-NACH Application (E-Mandate)</div>
+      <div class="proj-desc">Optimized SQL queries for E-NACH mandate generation and validation. Conducted performance tuning for high-volume mandate processing with no speed compromise.</div>
+      <div class="proj-tools">
+        <span class="proj-tool">SQL</span><span class="proj-tool">Views</span><span class="proj-tool">Stored Procedures</span>
+      </div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-top">
+        <div class="proj-emoji">📁</div>
+        <span class="proj-cat cat-orange">App Dev · Chola</span>
+      </div>
+      <div class="proj-name">Document Management App (PDD)</div>
+      <div class="proj-desc">SQL-driven PDD data retrieval system with optimized queries and database views for seamless document collection and verification. Trained branch managers for adoption.</div>
+      <div class="proj-tools">
+        <span class="proj-tool">SQL</span><span class="proj-tool">Views</span><span class="proj-tool">Stored Procedures</span>
+      </div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-top">
+        <div class="proj-emoji">🏗️</div>
+        <span class="proj-cat cat-teal">Data Migration · Chola</span>
+      </div>
+      <div class="proj-name">EDLS — Enterprise Data Lake System</div>
+      <div class="proj-desc">Led migration to ClickHouse-based EDLS to eliminate performance bottlenecks. Integrated with Metabase for unified visualization and improved cross-functional data access.</div>
+      <div class="proj-tools">
+        <span class="proj-tool">ClickHouse</span><span class="proj-tool">Metabase</span><span class="proj-tool">SQL</span><span class="proj-tool">ETL</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements">
+  <div class="sec-label">Recognition</div>
+  <h2 class="sec-title">Key Achievements</h2>
+  <div class="ach-grid">
+    <div class="ach-card">
+      <div class="ach-icon">🏆</div>
+      <div class="ach-title">Best BI Analyst Award</div>
+      <div class="ach-desc">Awarded by the Executive Director for delivering high-impact business insights and supporting zonal teams in achieving key performance targets.</div>
+    </div>
+    <div class="ach-card">
+      <div class="ach-icon">📊</div>
+      <div class="ach-title">Data Support Excellence</div>
+      <div class="ach-desc">Empowered the business team with actionable insights, driving strategic decisions that consistently surpassed the ₹700+ crore monthly target.</div>
+    </div>
+    <div class="ach-card">
+      <div class="ach-icon">🚀</div>
+      <div class="ach-title">Business Growth Impact</div>
+      <div class="ach-desc">Leveraged technical expertise to analyse lead conversion trends and segment customers for higher engagement and improved conversion rates.</div>
+    </div>
+  </div>
+</section>
+
+<!-- DOMAIN -->
+<section id="domain">
+  <div class="sec-label" style="color:var(--orange)">Domain</div>
+  <h2 class="sec-title">Domain Expertise</h2>
+  <div class="domain-wrap">
+    <div class="d-pill"><span class="d-dot" style="background:var(--blue)"></span>Loan Processing</div>
+    <div class="d-pill"><span class="d-dot" style="background:var(--violet)"></span>Loan Disbursement</div>
+    <div class="d-pill"><span class="d-dot" style="background:var(--teal)"></span>Loan Collection</div>
+    <div class="d-pill"><span class="d-dot" style="background:var(--pink)"></span>Home Loans</div>
+    <div class="d-pill"><span class="d-dot" style="background:var(--orange)"></span>Gold Loans</div>
+    <div class="d-pill"><span class="d-dot" style="background:var(--green)"></span>Secured Loans</div>
+    <div class="d-pill"><span class="d-dot" style="background:var(--yellow)"></span>Unsecured Loans</div>
+    <div class="d-pill"><span class="d-dot" style="background:var(--blue)"></span>CASA</div>
+    <div class="d-pill"><span class="d-dot" style="background:var(--violet)"></span>NPA Management</div>
+    <div class="d-pill"><span class="d-dot" style="background:var(--teal)"></span>Credit Analysis</div>
+    <div class="d-pill"><span class="d-dot" style="background:var(--pink)"></span>Risk Assessment</div>
+    <div class="d-pill"><span class="d-dot" style="background:var(--orange)"></span>Financial Analytics</div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="sec-label" style="color:var(--violet)">Academic</div>
+  <h2 class="sec-title">Education</h2>
+  <div class="edu-grid">
+    <div class="edu-card">
+      <div class="edu-stripe stripe-blue"></div>
+      <div class="edu-year">2026 – Present</div>
+      <div class="edu-school">Indian Institute of Technology (IIT) – Patna</div>
+      <div class="edu-degree">Data Analytics &amp; Decision Science</div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-stripe stripe-pink"></div>
+      <div class="edu-year">2019 – 2023</div>
+      <div class="edu-school">E.G.S.P Engineering College</div>
+      <div class="edu-degree">B.E. Computer Science and Engineering (CSE)</div>
+      <div class="edu-gpa">GPA: 8.4 / 10</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="contact">
+  <div class="footer-inner">
+    <div>
+      <div class="footer-name">Aathikesavan J</div>
+      <div class="footer-sub">Business Intelligence Analyst · Chennai, India</div>
+      <div class="footer-copy">© 2026 Aathikesavan J. All rights reserved.</div>
+    </div>
+    <div class="footer-links">
+      <a href="tel:+918300872119" class="footer-link">📞 +91 83008 72119</a>
+      <a href="mailto:aathikesavanjj@gmail.com" class="footer-link">✉️ aathikesavanjj@gmail.com</a>
+      <a href="https://www.linkedin.com/in/j-aathikesavan-754611244" target="_blank" class="footer-link">🔗 LinkedIn Profile</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) setTimeout(() => e.target.classList.add('visible'), i * 120);
+    });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.exp-card, .proj-card').forEach(el => obs.observe(el));
+
+  const secs = document.querySelectorAll('section[id]');
+  const links = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let cur = '';
+    secs.forEach(s => { if (window.scrollY >= s.offsetTop - 130) cur = s.id; });
+    links.forEach(a => {
+      const isActive = a.getAttribute('href') === '#' + cur;
+      a.style.background = isActive ? 'var(--blue-light)' : '';
+      a.style.color = isActive ? 'var(--blue)' : '';
+    });
+  });
+</script>
+</body>
+</html>
